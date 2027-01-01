@@ -54,7 +54,8 @@ def generate_launch_description():
         executable='robot_state_publisher',
         parameters=[
             {'robot_description': Command(
-                ['xacro ', LaunchConfiguration('model')])}
+                ['xacro ', LaunchConfiguration('model')]),
+             'use_sim_time': LaunchConfiguration('use_sim_time')}
         ],
     )
 
@@ -114,6 +115,7 @@ def generate_launch_description():
         executable='rviz2',
         name='rviz2',
         output='screen',
+        parameters=[{'use_sim_time': LaunchConfiguration('use_sim_time')}],
         arguments=['-d', LaunchConfiguration('rvizconfig')],
     )
 
@@ -128,6 +130,10 @@ def generate_launch_description():
                 os.environ.get('GZ_PARTITION') or f'tt02_{os.getpid()}',
             ),
             gz_set_env,
+            SetEnvironmentVariable(
+                'GZ_SIM_SERVER_CONFIG_PATH',
+                os.path.join(pkg_share, 'config', 'gz_server.config'),
+            ),
             gz_sim_launch,
             gz_spawn_node,
             gz_bridge_node,

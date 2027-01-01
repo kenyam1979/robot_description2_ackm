@@ -308,13 +308,13 @@
 
     </link>
 
-    <!-- <gazebo reference="laser">
+    <gazebo reference="laser">
       <sensor name="rplidar" type="gpu_lidar">
         <always_on>true</always_on>
         <visualize>true</visualize>
         <update_rate>5</update_rate>
-        <topic>scan</topic>
-        <ignition_frame_id>laser</ignition_frame_id>
+        <topic>/scan</topic>
+        <gz_frame_id>laser</gz_frame_id>
         <lidar>
           <scan>
             <horizontal>
@@ -336,7 +336,7 @@
           </noise>
         </lidar>
       </sensor>
-    </gazebo> -->
+    </gazebo>
 
     <joint name="lidar_joint" type="fixed">
       <parent link="base_link" />
