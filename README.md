@@ -39,3 +39,21 @@ ros2 launch robot_description2_ackm test_ign.launch.py
 
 This starts Gazebo Sim with the AWS RoboMaker Bookstore world, spawns the TT02,
 and opens RViz.
+
+## Drivetrain assumptions
+
+The model uses the [Tamiya First Try RC Kit (TT-02, item 57986)](https://www.tamiya.com/japan/products/57986/index.html)
+as its reference: shaft-driven 4WD, an 8.27:1 gear ratio, and 67 mm tires.
+The estimates use a 7.2 V battery and a
+[Mabuchi RS-540SH](https://www.mabuchi-motor.co.jp/motorize/branch/motor/) as a
+reference for the kit's 540-type motor. Mabuchi lists 14,400 rpm at a
+recommended load of 19.6 mN·m and 15,800 rpm with no load.
+
+The Gazebo model drives all four wheels, uses a tire radius of 33.5 mm,
+and limits wheel rotation to 200 rad/s. The reference motor data and gear
+ratio give about 182 rad/s at the recommended load, equivalent to 22 km/h
+without tire slip. The theoretical wheel torque at that load is about
+0.041 N·m per wheel with equal torque distribution and no drivetrain losses.
+This estimate is documented for calibration. The simulation keeps its
+existing joint effort limits and does not model a motor torque curve or
+front and rear differentials. Nav2's speed settings are separate.

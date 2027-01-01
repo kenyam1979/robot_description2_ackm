@@ -1,5 +1,6 @@
 <?xml version="1.0"?>
 <robot name="tt02" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:property name="wheel_radius" value="0.0335" />
   <xacro:include filename="tt02.xacro" />
   <xacro:tt02_body />
   <gazebo>
@@ -7,13 +8,15 @@
             name="gz::sim::systems::AckermannSteering">
       <topic>/cmd_vel</topic>
       <left_joint>drivewheel_rear_left_joint</left_joint>
+      <left_joint>drivewheel_front_left_spin_joint</left_joint>
       <right_joint>drivewheel_rear_right_joint</right_joint>
+      <right_joint>drivewheel_fronr_right_spin_joint</right_joint>
       <left_steering_joint>drivewheel_front_left_joint</left_steering_joint>
       <right_steering_joint>drivewheel_fronr_right_joint</right_steering_joint>
       <wheel_base>0.26</wheel_base>
       <wheel_separation>0.156</wheel_separation>
       <kingpin_width>0.156</kingpin_width>
-      <wheel_radius>0.032</wheel_radius>
+      <wheel_radius>${wheel_radius}</wheel_radius>
       <steering_limit>0.4</steering_limit>
       <odom_topic>/wheel/odom</odom_topic>
       <frame_id>odom</frame_id>
