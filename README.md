@@ -1,40 +1,31 @@
+# robot_description2_ackm
 
-# robot_discription
-
-This includes robot's URDF, config and launch files.
+This package provides the TT02 Ackermann robot model and launch files for
+Gazebo Sim, RViz, and SLAM Toolbox.
 
 ## Folder
 
-```
+```text
 .
-│
-├── config
-│   ├── ekf.yaml                            # EKF config for localization
-│   ├── mapper_params_online_async.yaml     # SLAM config
-│   └── ros_gz_bridge.yaml                  # Bridge config for Gazebo Ingition (Fortress)
-│
-├── launch
-│   ├── display.launch.py                   # Rviz2 launch
-│   ├── online_async.launch.py              # SLAM launch
-│   ├── robot.launch.py                     # Robot TF publish
-│   ├── test_ign.launch.py                  # TT02 in Gazebo Sim with the Bookstore world
-│   └── test.launch.py                      # Gazebo Classic launch
-│
-├── rviz
-│   └── nav2_default_view.rviz              # RViz2 config for navigation
-│
-├── src
-│   └── description
-│       ├── robot_description.urdf          # Robot definition for Gazebo Classic
-│       ├── tt02.urdf.xacro                  # TT02 simulation model
-│       └── tt02.xacro                       # TT02 body and joints
-│
-├── world
-│   └── map.sdf                             # Map for Gazebo Classic
-│
+├── .gitignore
 ├── CMakeLists.txt
+├── README.md
+├── config
+│   ├── ekf.yaml                        # EKF configuration for odometry
+│   ├── gz_server.config                # Gazebo Sim systems, including LiDAR support
+│   ├── mapper_params_online_async.yaml # SLAM Toolbox configuration
+│   └── ros_gz_bridge.yaml              # ROS 2 and Gazebo Sim topic bridge
+├── launch
+│   ├── display.launch.py               # Standalone RViz launch
+│   ├── online_async.launch.py          # SLAM launch
+│   └── test_ign.launch.py              # TT02 in Gazebo Sim with the Bookstore world
 ├── package.xml
-└── README.md
+├── rviz
+│   └── nav2_default_view.rviz           # RViz display configuration
+└── src
+    └── description
+        ├── tt02.urdf.xacro             # TT02 simulation model and Gazebo plugins
+        └── tt02.xacro                  # TT02 body, joints, and LiDAR
 ```
 
 ## Run
