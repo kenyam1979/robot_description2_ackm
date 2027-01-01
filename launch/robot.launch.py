@@ -8,7 +8,8 @@ import launch_ros
 import os
 
 def generate_launch_description():
-    pkg_share = launch_ros.substitutions.FindPackageShare(package='robot_description').find('robot_description')
+    pkg_share = launch_ros.substitutions.FindPackageShare(
+        package='robot_description2_ackm').find('robot_description2_ackm')
     default_model_path = os.path.join(pkg_share, 'src/description/robot_description.urdf')
 
     robot_state_publisher_node = launch_ros.actions.Node(

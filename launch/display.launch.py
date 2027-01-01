@@ -8,7 +8,8 @@ import launch_ros
 import os
 
 def generate_launch_description():
-    pkg_share = launch_ros.substitutions.FindPackageShare(package='robot_description').find('robot_description')
+    pkg_share = launch_ros.substitutions.FindPackageShare(
+        package='robot_description2_ackm').find('robot_description2_ackm')
     default_rviz_config_path = os.path.join(pkg_share, 'rviz/nav2_default_view.rviz')
 
     rviz_node = launch_ros.actions.Node(

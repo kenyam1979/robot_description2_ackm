@@ -15,7 +15,8 @@ from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
 
-    pkg_share = launch_ros.substitutions.FindPackageShare(package='robot_description').find('robot_description')
+    pkg_share = launch_ros.substitutions.FindPackageShare(
+        package='robot_description2_ackm').find('robot_description2_ackm')
     default_rviz_config_path = os.path.join(pkg_share, 'rviz/nav2_default_view.rviz')
 
     use_sim_time = LaunchConfiguration('use_sim_time')
@@ -29,7 +30,7 @@ def generate_launch_description():
 
     declare_slam_params_file_cmd = DeclareLaunchArgument(
         'slam_params_file',
-        default_value=os.path.join(get_package_share_directory("robot_description"),
+        default_value=os.path.join(get_package_share_directory("robot_description2_ackm"),
                                    'config', 'mapper_params_online_async.yaml'),
         description='Full path to the ROS2 parameters file to use for the slam_toolbox node')
 

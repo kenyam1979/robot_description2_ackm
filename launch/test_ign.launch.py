@@ -10,17 +10,19 @@ import launch
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
-from launch.actions import IncludeLaunchDescription, AppendEnvironmentVariable
+from launch.actions import IncludeLaunchDescription, AppendEnvironmentVariable, SetEnvironmentVariable
 
 
 def generate_launch_description():
 
-    pkg_share = get_package_share_directory('robot_description')
+    pkg_share = get_package_share_directory('robot_description2_ackm')
     default_model_path = os.path.join(
-        pkg_share, 'src/description/robot_description_ign.urdf')
+        pkg_share, 'src/description/tt02.urdf.xacro')
     default_rviz_config_path = os.path.join(
         pkg_share, 'rviz/nav2_default_view.rviz')
-    world_path = os.path.join(pkg_share, 'world/map_ign.sdf')
+    bookstore_share = get_package_share_directory('aws_robomaker_bookstore_world')
+    world_path = os.path.join(bookstore_share, 'worlds/bookstore.world')
+    bookstore_models = os.path.join(bookstore_share, 'models')
 
     pkg_ros_gz_sim = get_package_share_directory('ros_gz_sim')
 
@@ -42,8 +44,8 @@ def generate_launch_description():
     )
 
     gz_set_env = AppendEnvironmentVariable(
-        name='IGN_GAZEBO_RESOURCE_PATH',
-        value='/home/kenyam/.gazebo/models/'
+        name='GZ_SIM_RESOURCE_PATH',
+        value=bookstore_models
     )
 
     # Include launch files and set nodes
@@ -69,8 +71,8 @@ def generate_launch_description():
         package='ros_gz_sim',
         executable='create',
         arguments=[
-            '-string', Command(['xacro ', default_model_path]),
-            '-name' 'robot',
+            '-string', Command(['xacro ', LaunchConfiguration('model')]),
+            '-name', 'tt02',
             '-x', '0',
             '-y', '0',
             '-z', '0.10'
@@ -121,6 +123,10 @@ def generate_launch_description():
             model_config,
             rviz_config,
             use_sim_time_config,
+            SetEnvironmentVariable(
+                'GZ_PARTITION',
+                os.environ.get('GZ_PARTITION') or f'tt02_{os.getpid()}',
+            ),
             gz_set_env,
             gz_sim_launch,
             gz_spawn_node,
