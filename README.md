@@ -64,8 +64,8 @@ Sources: [Tamiya kit specifications](https://www.tamiya.com/japan/products/57986
 | Tire radius | 33.5 mm |
 | Wheel rotation limit | 200 rad/s |
 | Wheelbase and kingpin spacing | 260 mm and 156 mm |
-| Ackermann `steering_limit` | 0.50 rad |
-| Front steering joint limits | ±0.55 rad |
+| Ackermann `steering_limit` | 0.275 rad |
+| Front steering joint limits | ±0.30 rad |
 | Linear command deadband | 0.10 m/s |
 
 - Commands on Gazebo's `/cmd_vel` with `abs(linear.x) < 0.10 m/s` become a zero twist. Commands at or above the threshold pass through to Ackermann steering. This applies to Nav2 and teleoperation.
@@ -78,10 +78,11 @@ Sources: [Tamiya kit specifications](https://www.tamiya.com/japan/products/57986
 | --- | --- | --- |
 | Wheel speed at recommended motor load | About 182 rad/s (22 km/h) | Stock gear ratio and tire size, with no slip |
 | Wheel torque at recommended motor load | About 0.041 N·m per wheel | Equal torque split across four wheels, with no drivetrain losses |
-| Minimum commanded turning radius | About 0.54 m | `wheel_base / sin(steering_limit)` |
-| Low-speed turning radius | About 0.61 m left, 0.55 m right | Estimated from wheel odometry at a commanded 0.26 m/s |
+| Minimum commanded turning radius | About 0.96 m | `wheel_base / sin(steering_limit)` with 0.26 m and 0.275 rad |
+| Prior low-speed turning radius | About 0.61 m left, 0.55 m right | Wheel odometry estimate with the previous 0.50 rad limit; not representative of the updated limit |
 
 - The torque estimate is a reference for calibration. The model's joint effort limits are configured separately.
+- The 0.275 rad plugin limit is selected to match the reported approximately 0.96 m radius. The resulting trajectory still needs a repeatable Gazebo measurement.
 - The stock kit's maximum steering angle, the ground-truth trajectory in Gazebo, and turning at 5 km/h remain unverified.
 
 Radius calculation: [Gazebo Sim 8 AckermannSteering implementation](https://raw.githubusercontent.com/gazebosim/gz-sim/gz-sim8/src/systems/ackermann_steering/AckermannSteering.cc).

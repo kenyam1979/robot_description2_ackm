@@ -10,6 +10,7 @@ import launch
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 from launch.actions import IncludeLaunchDescription, AppendEnvironmentVariable, SetEnvironmentVariable
 
 
@@ -53,8 +54,9 @@ def generate_launch_description():
         package='robot_state_publisher',
         executable='robot_state_publisher',
         parameters=[
-            {'robot_description': Command(
-                ['xacro ', LaunchConfiguration('model')]),
+            {'robot_description': ParameterValue(
+                Command(['xacro ', LaunchConfiguration('model')]),
+                value_type=str),
              'use_sim_time': LaunchConfiguration('use_sim_time')}
         ],
     )
