@@ -43,42 +43,45 @@ and opens RViz.
 
 ## Drivetrain assumptions
 
-The model uses the [Tamiya First Try RC Kit (TT-02, item 57986)](https://www.tamiya.com/japan/products/57986/index.html)
-as its reference: shaft-driven 4WD, an 8.27:1 gear ratio, and 67 mm tires.
-The estimates use a 7.2 V battery and a
-[Mabuchi RS-540SH](https://www.mabuchi-motor.co.jp/motorize/branch/motor/) as a
-reference for the kit's 540-type motor. Mabuchi lists 14,400 rpm at a
-recommended load of 19.6 mN·m and 15,800 rpm with no load.
+### Reference specifications
 
-The Gazebo model drives all four wheels, uses a tire radius of 33.5 mm,
-and limits wheel rotation to 200 rad/s. The reference motor data and gear
-ratio give about 182 rad/s at the recommended load, equivalent to 22 km/h
-without tire slip. The theoretical wheel torque at that load is about
-0.041 N·m per wheel with equal torque distribution and no drivetrain losses.
-This estimate is documented for calibration. The simulation keeps its
-existing joint effort limits and does not model a motor torque curve or
-front and rear differentials. Nav2's speed settings are separate.
+| Item | Reference value |
+| --- | --- |
+| Chassis | Tamiya First Try RC Kit (TT-02, item 57986) |
+| Drivetrain and stock gear ratio | Shaft-driven 4WD, 8.27:1 |
+| Tire diameter and wheelbase | 67 mm and 257 mm |
+| Motor and supply used for estimates | Mabuchi RS-540SH as a proxy for the kit's 540-type motor, at 7.2 V |
+| Motor at recommended load | 14,400 rpm at 19.6 mN·m |
+| Motor at no load | 15,800 rpm |
 
-The Gazebo drive deadband converts commands with an absolute forward speed
-below 0.10 m/s to a zero twist. Commands at or above the threshold pass
-through to Ackermann steering. The threshold is an assumed starting value
-and can be changed with the `deadband_linear_velocity` argument in
-`tt02.urdf.xacro`. The filter applies to Gazebo's `/cmd_vel` input, including
-commands from Nav2 and teleoperation.
+Sources: [Tamiya kit specifications](https://www.tamiya.com/japan/products/57986/index.html) and [Mabuchi motor specifications](https://www.mabuchi-motor.co.jp/motorize/branch/motor/).
 
-### Steering geometry
+### Gazebo model settings
 
-The stock TT-02 wheelbase is 257 mm. The Gazebo model uses a 260 mm
-wheelbase and a 156 mm kingpin spacing. The Ackermann plugin's
-`steering_limit` is 0.50 rad, and the front steering joints are limited to
-±0.55 rad. These are simulation settings. The kit's maximum steering angle
-has not been verified.
+| Setting | Value |
+| --- | --- |
+| Driven wheels | All four |
+| Tire radius | 33.5 mm |
+| Wheel rotation limit | 200 rad/s |
+| Wheelbase and kingpin spacing | 260 mm and 156 mm |
+| Ackermann `steering_limit` | 0.50 rad |
+| Front steering joint limits | ±0.55 rad |
+| Linear command deadband | 0.10 m/s |
 
-[Gazebo Sim 8's Ackermann plugin](https://raw.githubusercontent.com/gazebosim/gz-sim/gz-sim8/src/systems/ackermann_steering/AckermannSteering.cc)
-computes the minimum commanded turning radius as
-`wheel_base / sin(steering_limit)`, or about 0.54 m with these settings.
-At a commanded forward speed of 0.26 m/s, wheel odometry gave radius
-estimates of about 0.61 m in a left turn and 0.55 m in a right turn.
-The ground-truth trajectory and turning performance at 5 km/h have not
-been verified. Nav2's linear and angular velocity limits are configured
-separately.
+- Commands on Gazebo's `/cmd_vel` with `abs(linear.x) < 0.10 m/s` become a zero twist. Commands at or above the threshold pass through to Ackermann steering. This applies to Nav2 and teleoperation.
+- The deadband is an initial assumption. Adjust it with the `deadband_linear_velocity` argument in `tt02.urdf.xacro`.
+- The model uses joint effort limits. It does not simulate a motor torque curve or front and rear differentials. Nav2's linear and angular velocity limits are configured separately.
+
+### Estimates and simulation checks
+
+| Quantity | Result | Basis |
+| --- | --- | --- |
+| Wheel speed at recommended motor load | About 182 rad/s (22 km/h) | Stock gear ratio and tire size, with no slip |
+| Wheel torque at recommended motor load | About 0.041 N·m per wheel | Equal torque split across four wheels, with no drivetrain losses |
+| Minimum commanded turning radius | About 0.54 m | `wheel_base / sin(steering_limit)` |
+| Low-speed turning radius | About 0.61 m left, 0.55 m right | Estimated from wheel odometry at a commanded 0.26 m/s |
+
+- The torque estimate is a reference for calibration. The model's joint effort limits are configured separately.
+- The stock kit's maximum steering angle, the ground-truth trajectory in Gazebo, and turning at 5 km/h remain unverified.
+
+Radius calculation: [Gazebo Sim 8 AckermannSteering implementation](https://raw.githubusercontent.com/gazebosim/gz-sim/gz-sim8/src/systems/ackermann_steering/AckermannSteering.cc).
