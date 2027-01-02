@@ -4,7 +4,7 @@
 
 import os
 
-from ament_index_python.packages import get_package_share_directory
+from ament_index_python.packages import get_package_prefix, get_package_share_directory
 
 import launch
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -130,6 +130,10 @@ def generate_launch_description():
                 os.environ.get('GZ_PARTITION') or f'tt02_{os.getpid()}',
             ),
             gz_set_env,
+            AppendEnvironmentVariable(
+                'GZ_SIM_SYSTEM_PLUGIN_PATH',
+                os.path.join(get_package_prefix('robot_description2_ackm'), 'lib'),
+            ),
             SetEnvironmentVariable(
                 'GZ_SIM_SERVER_CONFIG_PATH',
                 os.path.join(pkg_share, 'config', 'gz_server.config'),

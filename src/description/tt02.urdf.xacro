@@ -1,12 +1,18 @@
 <?xml version="1.0"?>
 <robot name="tt02" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:property name="wheel_radius" value="0.0335" />
+  <xacro:arg name="deadband_linear_velocity" default="0.10" />
   <xacro:include filename="tt02.xacro" />
   <xacro:tt02_body />
   <gazebo>
+    <plugin filename="libtt02_drive_deadband.so" name="tt02::DriveDeadband">
+      <input_topic>/cmd_vel</input_topic>
+      <output_topic>/model/tt02/cmd_vel_drive</output_topic>
+      <deadband_linear_velocity>$(arg deadband_linear_velocity)</deadband_linear_velocity>
+    </plugin>
     <plugin filename="gz-sim-ackermann-steering-system"
             name="gz::sim::systems::AckermannSteering">
-      <topic>/cmd_vel</topic>
+      <topic>/model/tt02/cmd_vel_drive</topic>
       <left_joint>drivewheel_rear_left_joint</left_joint>
       <left_joint>drivewheel_front_left_spin_joint</left_joint>
       <right_joint>drivewheel_rear_right_joint</right_joint>

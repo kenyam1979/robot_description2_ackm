@@ -23,9 +23,10 @@ Gazebo Sim, RViz, and SLAM Toolbox.
 ├── rviz
 │   └── nav2_default_view.rviz           # RViz display configuration
 └── src
-    └── description
-        ├── tt02.urdf.xacro             # TT02 simulation model and Gazebo plugins
-        └── tt02.xacro                  # TT02 body, joints, and LiDAR
+    ├── description
+    │   ├── tt02.urdf.xacro             # TT02 simulation model and Gazebo plugins
+    │   └── tt02.xacro                  # TT02 body, joints, and LiDAR
+    └── drive_deadband.cpp              # Gazebo velocity command deadband
 ```
 
 ## Run
@@ -57,3 +58,10 @@ without tire slip. The theoretical wheel torque at that load is about
 This estimate is documented for calibration. The simulation keeps its
 existing joint effort limits and does not model a motor torque curve or
 front and rear differentials. Nav2's speed settings are separate.
+
+The Gazebo drive deadband converts commands with an absolute forward speed
+below 0.10 m/s to a zero twist. Commands at or above the threshold pass
+through to Ackermann steering. The threshold is an assumed starting value
+and can be changed with the `deadband_linear_velocity` argument in
+`tt02.urdf.xacro`. The filter applies to Gazebo's `/cmd_vel` input, including
+commands from Nav2 and teleoperation.
