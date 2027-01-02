@@ -65,3 +65,20 @@ through to Ackermann steering. The threshold is an assumed starting value
 and can be changed with the `deadband_linear_velocity` argument in
 `tt02.urdf.xacro`. The filter applies to Gazebo's `/cmd_vel` input, including
 commands from Nav2 and teleoperation.
+
+### Steering geometry
+
+The stock TT-02 wheelbase is 257 mm. The Gazebo model uses a 260 mm
+wheelbase and a 156 mm kingpin spacing. The Ackermann plugin's
+`steering_limit` is 0.50 rad, and the front steering joints are limited to
+±0.55 rad. These are simulation settings. The kit's maximum steering angle
+has not been verified.
+
+[Gazebo Sim 8's Ackermann plugin](https://raw.githubusercontent.com/gazebosim/gz-sim/gz-sim8/src/systems/ackermann_steering/AckermannSteering.cc)
+computes the minimum commanded turning radius as
+`wheel_base / sin(steering_limit)`, or about 0.54 m with these settings.
+At a commanded forward speed of 0.26 m/s, wheel odometry gave radius
+estimates of about 0.61 m in a left turn and 0.55 m in a right turn.
+The ground-truth trajectory and turning performance at 5 km/h have not
+been verified. Nav2's linear and angular velocity limits are configured
+separately.

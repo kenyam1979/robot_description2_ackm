@@ -23,7 +23,7 @@
       <wheel_separation>0.156</wheel_separation>
       <kingpin_width>0.156</kingpin_width>
       <wheel_radius>${wheel_radius}</wheel_radius>
-      <steering_limit>0.4</steering_limit>
+      <steering_limit>0.50</steering_limit>
       <odom_topic>/wheel/odom</odom_topic>
       <frame_id>odom</frame_id>
       <child_frame_id>base_link</child_frame_id>
